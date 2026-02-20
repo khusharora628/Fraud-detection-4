@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    @apply bg-dark-950 text-dark-100 font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-dark-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-dark-600 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-dark-500; }
+}
+
+@layer components {
+  .glass {
+    @apply bg-dark-800/40 backdrop-blur-xl border border-dark-700/50 shadow-glass;
+  }
+  .glass-sm {
+    @apply bg-dark-800/30 backdrop-blur-lg border border-dark-700/40 shadow-glass-sm;
+  }
+  .glass-card {
+    @apply glass rounded-2xl p-6 transition-all duration-300 hover:border-primary-500/30;
+  }
+  .glass-card-static {
+    @apply glass rounded-2xl p-6;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-glow active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-dark-700/60 hover:bg-dark-600/80 text-dark-200 font-medium px-6 py-3 rounded-xl border border-dark-600/50 transition-all duration-300 hover:border-primary-500/30 active:scale-95;
+  }
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 active:scale-95;
+  }
+  .btn-success {
+    @apply bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 active:scale-95;
+  }
+  .input-field {
+    @apply w-full bg-dark-800/60 border border-dark-600/50 rounded-xl px-4 py-3 text-dark-100 placeholder-dark-400 focus:outline-none focus:border-primary-500/60 focus:ring-2 focus:ring-primary-500/20 transition-all duration-200;
+  }
+  .badge-low {
+    @apply bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-medium {
+    @apply bg-amber-500/15 text-amber-400 border border-amber-500/30 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-high {
+    @apply bg-red-500/15 text-red-400 border border-red-500/30 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .stat-card {
+    @apply glass-card flex flex-col gap-2;
+  }
+  .skeleton {
+    @apply bg-dark-700/50 rounded-lg animate-pulse;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 via-accent-400 to-primary-300 bg-clip-text text-transparent;
+  }
+  .progress-bar {
+    @apply h-2 rounded-full bg-dark-700 overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-1000 ease-out;
+  }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-count-up {
+  animation: countUp 0.6s ease-out forwards;
+}
